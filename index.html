@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Campelo - Alquileres Vacacionales en Cangas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary-rural: #2c4c3b;
+            --primary-urban: #2d334a;
+            --accent: #d4a373;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fcfbf8;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        .property-view { display: none; }
+        .property-view.active { display: block; }
+
+        .hero-campelo {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('157184490.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        .hero-centro {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1512918766775-d263237b4b76?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover; background-position: center;
+        }
+
+        #booking-modal, #image-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85); z-index: 1000;
+            align-items: center; justify-content: center;
+        }
+
+        .nav-btn.active {
+            color: var(--accent);
+            position: relative;
+        }
+        
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .gallery-img-container {
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+        .gallery-img:hover {
+            transform: scale(1.08);
+        }
+
+        .amenity-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .guide-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .guide-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Principal -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center cursor-pointer" onclick="showProperty('campelo')">
+                <img src="504037679.jpg" alt="Logo Casa Campelo" class="h-14 w-14 object-contain mr-3" onerror="this.src='https://via.placeholder.com/60?text=Logo'">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight text-gray-800 leading-none text-sm md:text-xl">CASA</span>
+                    <span class="text-xl font-bold tracking-tight text-[#d4a373] leading-none text-sm md:text-xl">CAMPELO</span>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center font-medium">
+                <button onclick="showProperty('campelo')" id="btn-campelo" class="nav-btn active hover:text-[#d4a373] transition uppercase text-xs tracking-widest">Pinténs</button>
+                <button onclick="showProperty('centro')" id="btn-centro" class="nav-btn hover:text-[#d4a373] transition uppercase text-xs tracking-widest">Centro Cangas</button>
+                <a href="#entorno-campelo" class="hover:text-[#d4a373] transition uppercase text-xs tracking-widest">El Entorno</a>
+                <a href="#reserva" class="bg-gray-900 text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition shadow-lg">Reservar</a>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- PROPIEDAD 1: CASA CAMPELO (PINTÉNS) -->
+    <main id="view-campelo" class="property-view active pt-16">
+        <!-- Hero -->
+        <section class="hero-campelo h-[85vh] flex items-center justify-center text-center text-white px-4">
+            <div class="max-w-4xl">
+                <div class="flex justify-center mb-6">
+                    <div class="bg-white/90 backdrop-blur p-2 px-6 rounded-full flex items-center space-x-2 text-gray-900 shadow-xl border-2 border-[#d4a373]">
+                        <i class="fas fa-star text-yellow-500 text-xl"></i>
+                        <span class="font-black text-2xl">9,9</span>
+                        <span class="text-sm font-bold uppercase tracking-tight">Puntuación</span>
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-8xl font-bold mb-6">Casa Campelo</h1>
+                <p class="text-lg md:text-2xl max-w-2xl mx-auto font-light mb-10 leading-relaxed drop-shadow-lg">Alojamiento independiente con vistas al mar, terraza y zona de barbacoa privada.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#entorno-campelo" class="bg-[#d4a373] text-white px-10 py-4 rounded-full font-bold hover:bg-[#c29262] transition shadow-xl uppercase text-sm">El Entorno</a>
+                    <a href="#anfitrion-campelo" class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-gray-900 transition uppercase text-sm">Actividades</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: UN ENTORNO PERFECTO -->
+        <section id="entorno-campelo" class="py-24 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <span class="text-[#d4a373] font-bold uppercase tracking-[0.3em] text-xs">Descubre Galicia</span>
+                    <h2 class="text-4xl md:text-6xl font-bold text-[#2c4c3b] mt-4 mb-6 leading-tight">Un entorno perfecto</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
+                        Playas, naturaleza, gastronomía y cultura. Disfruta los mejores paisajes y playas de las Rías Baixas. Busca la tranquilidad en las pequeñas calas que rodean la ría de Aldán, Pontevedra y Vigo, pasea por sus numerosas rutas de senderismo, visita sus faros…
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Lugares Mágicos -->
+                    <div class="guide-card group">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544085311-11a028465b0c?auto=format&fit=crop&q=80&w=800" alt="Islas Cíes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-4 text-[#2c4c3b]">Lugares mágicos</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Durante tu estancia en Casa Campelo podrás conocer miradores y bosques mágicos para pasear en familia, visitar las Islas Cíes, Ons, viajes en velero…
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rutas de Senderismo -->
+                    <div class="guide-card group">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800" alt="Senderismo Cangas" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-4 text-[#2c4c3b]">Rutas de senderismo</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Podrás conocer rutas que bordean el litoral de la costa atlántica y puestas de sol con las que siempre habías soñado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Playas Paradisíacas -->
+                    <div class="guide-card group">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" alt="Playa de Pinténs" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-4 text-[#2c4c3b]">Playas paradisíacas</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Si quieres tiempo para relajarte, Casa Campelo está al lado de las mejores playas del Morrazo. Playa de Pinténs, Castiñeiras, San Xián…
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ANFITRIÓN Y ACTIVIDADES -->
+        <section id="anfitrion-campelo" class="py-24 bg-stone-100 px-6">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-[#d4a373] font-bold uppercase tracking-widest text-xs">TU ANFITRIÓN</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-[#2c4c3b] mt-4 mb-8">Actividades y acogida</h2>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Estaremos encantados de recibirte y facilitarte toda la información que necesites según tus preferencias para disfrutar al máximo durante la estancia en Casa Campelo.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <i class="fas fa-ship text-[#d4a373]"></i>
+                            <span class="text-sm font-semibold">Rutas en Barco Privadas</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <i class="fas fa-swimmer text-[#d4a373]"></i>
+                            <span class="text-sm font-semibold">Alquiler Kayaks & Windsurf</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <i class="fas fa-ticket-alt text-[#d4a373]"></i>
+                            <span class="text-sm font-semibold">Visita Islas Cíes</span>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <i class="fas fa-music text-[#d4a373]"></i>
+                            <span class="text-sm font-semibold">Eventos Culturales</span>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-gray-500 text-sm">
+                        Además estamos al lado de localidades como Cangas, Bueu o Vigo llenas de eventos y todo tipo de ofertas culturales.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=400" alt="Cangas" class="rounded-3xl shadow-lg h-64 w-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1566433320790-3c0c1e642344?auto=format&fit=crop&q=80&w=400" alt="Islas Cíes Costa" class="rounded-3xl shadow-lg h-64 w-full object-cover mt-8">
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de Fotos de la Casa -->
+        <section id="galeria-campelo" class="py-24 bg-white px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">La Casa</h2>
+                    <p class="text-gray-500">85 m² de confort, aire acondicionado y vistas al mar.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                    <div class="col-span-2 row-span-2 gallery-img-container">
+                        <img src="504042552.jpg" alt="Salón" class="gallery-img" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="col-span-2 row-span-2 gallery-img-container">
+                        <img src="157195555.jpg" alt="Cocina" class="gallery-img" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="col-span-1 row-span-2 gallery-img-container">
+                        <img src="781958451.jpg" alt="Dormitorio" class="gallery-img" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="col-span-1 row-span-2 gallery-img-container">
+                        <img src="781958403.jpg" alt="Baño" class="gallery-img" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="col-span-2 row-span-2 gallery-img-container">
+                        <img src="781958737.jpg" alt="Interior" class="gallery-img" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa -->
+        <section id="mapa-campelo" class="py-24 bg-stone-50 px-6">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 items-center">
+                <div class="md:col-span-1">
+                    <h2 class="text-3xl font-bold text-[#2c4c3b] mb-4">Ubicación exacta</h2>
+                    <div class="bg-white p-6 rounded-2xl space-y-3 shadow-md border border-gray-100">
+                        <p class="text-sm font-bold text-gray-800 flex items-center"><i class="fas fa-map-marker-alt text-[#d4a373] mr-3"></i> Rúa Estrada de Pinténs, 36945</p>
+                        <p class="text-sm text-gray-600 flex items-center"><i class="fas fa-umbrella-beach text-[#d4a373] mr-3"></i> Playa de Pinténs a 5 min a pie</p>
+                        <p class="text-sm text-gray-600 flex items-center"><i class="fas fa-language text-[#d4a373] mr-3"></i> Español, Inglés, Portugués</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 h-[450px] rounded-[3rem] overflow-hidden shadow-2xl relative border-4 border-white">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2953.567!2d-8.835!3d42.275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd258bc9a878602b%3A0xc62df306f1556b6!2sEstrada%20de%20Pint%C3%A9ns%2C%2036945%20Pint%C3%A9ns%2C%20Pontevedra!5e0!3m2!1ses!2ses!4v1711111111111!5m2!1ses!2ses" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PROPIEDAD 2: APARTAMENTO CENTRO (RODEIRA) -->
+    <main id="view-centro" class="property-view pt-16">
+        <section class="hero-centro h-[80vh] flex items-center justify-center text-center text-white px-4">
+            <div class="max-w-4xl">
+                <span class="uppercase tracking-[0.3em] text-sm mb-4 block font-semibold">Centro de Cangas</span>
+                <h1 class="text-6xl md:text-8xl font-bold mb-8">Piso Centro</h1>
+                <p class="text-xl md:text-2xl max-w-2xl mx-auto font-light mb-10 leading-relaxed">Confort urbano junto a la Playa de Rodeira y el puerto.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#info-centro" class="bg-[#2d334a] text-white px-10 py-4 rounded-full font-bold hover:bg-opacity-90 transition shadow-xl">Ver Detalles</a>
+                    <a href="#reserva" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-gray-900 transition">Reservar Ahora</a>
+                </div>
+            </div>
+        </section>
+        <section id="info-centro" class="py-24 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#2d334a] mb-8">A un paso de todo</h2>
+                <p class="text-gray-600 mb-8 text-lg leading-relaxed">Perfecto para familias que buscan tener el ferry a las Cíes, el mercado y la playa urbana de Rodeira a la vuelta de la esquina.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                        <i class="fas fa-ship text-blue-600"></i>
+                        <span class="font-medium text-gray-700">Puerto de Cangas a 200m</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-[2.5rem] overflow-hidden shadow-2xl h-[500px]">
+                <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+        </section>
+    </main>
+
+    <!-- SECCIÓN DE RESERVA COMÚN -->
+    <section id="reserva" class="py-24 px-6 bg-stone-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6 text-gray-900 tracking-tight">Solicita tu Reserva</h2>
+                <p class="text-gray-600 text-lg">Contacta con nosotros para confirmar fechas y disfrutar de tu estancia.</p>
+            </div>
+            <form id="booking-form" class="bg-white p-8 md:p-16 rounded-[3.5rem] shadow-2xl border border-white">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">¿Alojamiento?</label>
+                            <select id="property-select" class="w-full p-4 border-2 border-gray-100 bg-gray-50 rounded-2xl focus:border-[#d4a373] outline-none">
+                                <option value="campelo">Casa Campelo (Pinténs)</option>
+                                <option value="centro">Piso Centro (Cangas)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Nombre</label>
+                            <input type="text" required class="w-full p-4 border-2 border-gray-100 bg-gray-50 rounded-2xl focus:border-[#d4a373] outline-none">
+                        </div>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Entrada</label>
+                                <input type="date" required class="w-full p-4 border-2 border-gray-100 bg-gray-50 rounded-2xl focus:border-[#d4a373] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Salida</label>
+                                <input type="date" required class="w-full p-4 border-2 border-gray-100 bg-gray-50 rounded-2xl focus:border-[#d4a373] outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Tu Email</label>
+                            <input type="email" required class="w-full p-4 border-2 border-gray-100 bg-gray-50 rounded-2xl focus:border-[#d4a373] outline-none">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full mt-12 bg-gray-950 text-white py-6 rounded-3xl font-bold text-xl hover:bg-black transition transform hover:-translate-y-1 shadow-2xl">
+                    Enviar Consulta
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 border-b border-white/10 pb-20 text-center md:text-left">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center justify-center md:justify-start mb-8">
+                    <img src="504037679.jpg" class="h-20 w-20 mr-6 rounded-full bg-white p-1" onerror="this.style.display='none'">
+                    <div>
+                        <h3 class="text-3xl font-bold tracking-tight">CASA CAMPELO</h3>
+                        <p class="text-xs text-[#d4a373] uppercase tracking-[0.3em] font-bold">Pinténs & Centro</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 max-w-sm mb-8 leading-relaxed mx-auto md:mx-0">Hablamos Español, Inglés y Portugués. Estaremos encantados de facilitarte toda la información que necesites.</p>
+                <div class="flex justify-center md:justify-start space-x-5">
+                    <a href="#" class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#d4a373] transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#25D366] transition-all"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-widest text-[#d4a373] mb-8">Navegación</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><button onclick="showProperty('campelo')" class="hover:text-white transition-colors">Pinténs (Rural)</button></li>
+                    <li><button onclick="showProperty('centro')" class="hover:text-white transition-colors">Centro (Urbano)</button></li>
+                    <li><a href="#entorno-campelo" class="hover:text-white">El Entorno</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-widest text-[#d4a373] mb-8">Contacto</h4>
+                <p class="text-gray-400 mb-4 tracking-tight"><i class="fas fa-phone-alt text-[#d4a373] mr-3"></i> +34 600 000 000</p>
+                <p class="text-gray-400 mb-4 tracking-tight"><i class="fas fa-envelope text-[#d4a373] mr-3"></i> hola@casacampelo.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 mt-12 text-xs uppercase tracking-[0.2em]">
+            &copy; 2024 Casa Campelo & Estancias Cangas. Morrazo, Galicia.
+        </div>
+    </footer>
+
+    <!-- Visores Modales -->
+    <div id="image-modal" onclick="closeLightbox()">
+        <img id="modal-img" class="max-w-[90%] max-h-[90%] object-contain rounded-lg border-4 border-white/10 shadow-2xl" src="">
+    </div>
+    <div id="booking-modal">
+        <div class="bg-white p-12 rounded-[3.5rem] max-w-md text-center shadow-2xl mx-4 border border-gray-100">
+            <div class="w-24 h-24 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-4">Solicitud Enviada</h3>
+            <p class="text-gray-500 mb-10 leading-relaxed text-lg text-sm">Gracias por contactar con Casa Campelo. Te responderemos en menos de 24 horas.</p>
+            <button onclick="closeModal()" class="w-full bg-gray-950 text-white py-5 rounded-2xl font-bold hover:bg-black transition">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function showProperty(type) {
+            document.querySelectorAll('.property-view').forEach(view => view.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('view-' + type).classList.add('active');
+            document.getElementById('btn-' + type).classList.add('active');
+            document.getElementById('property-select').value = type;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const bookingForm = document.getElementById('booking-form');
+        const modal = document.getElementById('booking-modal');
+        const imgModal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modal.style.display = 'flex';
+            bookingForm.reset();
+        });
+
+        function openLightbox(src) {
+            modalImg.src = src;
+            imgModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            imgModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+            if (event.target == imgModal) closeLightbox();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.hidden.md\\:flex');
+            // Menú móvil básico: simplemente mostramos alert o cambiamos clase si tuviéramos sidebar
+        }
+    </script>
+</body>
+</html>
